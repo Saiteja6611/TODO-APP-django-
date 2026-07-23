@@ -1,0 +1,210 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do App</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body{
+            background:#f4f6f9;
+        }
+
+        .todo-card{
+            max-width:900px;
+            margin:60px auto;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,.15);
+        }
+
+        .header{
+            background:#0d6efd;
+            color:white;
+            padding:20px;
+            border-radius:15px 15px 0 0;
+            text-align:center;
+        }
+
+        .task{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:12px;
+            border-bottom:1px solid #ddd;
+        }
+
+        .task:last-child{
+            border-bottom:none;
+        }
+
+        .completed{
+            text-decoration:line-through;
+            color:gray;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card todo-card">
+
+        <div class="header">
+            <h2>📝 My To-Do List</h2>
+            <p class="mb-0">Stay Organized</p>
+        </div>
+
+
+        <div class="card-body">
+
+
+            <!-- Add Task -->
+
+            <form action="{% url 'addtask' %}" method="POST">
+
+                {% csrf_token %}
+
+                <div class="input-group mb-4">
+
+                    <input
+                        type="text"
+                        name="task"
+                        class="form-control"
+                        placeholder="Enter new task..."
+                    >
+
+                    <button type="submit" class="btn btn-primary">
+                        Add
+                    </button>
+
+                </div>
+
+            </form>
+
+
+
+            <div class="row">
+
+
+                <!-- Pending Tasks (is_completed=False) -->
+
+                <div class="col-md-7">
+
+                    <h5 class="mb-3">
+                        📌 Pending Tasks
+                    </h5>
+
+
+                    {% for task in tasks %}
+
+                    <div class="task">
+
+                        <span>
+                            {{ task.task }}
+                        </span>
+
+
+                        <div>
+
+                           <a href="{% url 'Complete' task.pk %}"> <button class="btn btn-success btn-sm">
+                                Complete
+                            </button>
+                            </a>
+                            <a href="{% url 'edit_task' task.pk %}">
+                             <button class="btn btn-warning btn-sm">
+                                Edit
+                            </button>
+                            </a>
+                            <a href="{% url 'delete' task.pk%}">
+                            <button class="btn btn-danger btn-sm">
+                                Delete
+                            </button>
+                             </a>
+                        </div>
+
+                    </div>
+
+
+                    {% empty %}
+
+                    <div class="text-center text-muted py-3">
+                        No pending tasks.
+                    </div>
+
+
+                    {% endfor %}
+
+
+                </div>
+
+
+
+
+                <!-- Completed Tasks (is_completed=True) -->
+
+                <div class="col-md-5 border-start">
+
+
+                    <h5 class="mb-3 text-success">
+                        ✅ Completed Tasks
+                    </h5>
+
+
+                    {% for task in completed_tasks %}
+
+
+                    <div class="task">
+
+                        <span class="completed">
+                            {{ task.task }}
+                        </span>
+                    
+                    <div>
+                        <a href="{% url 'Incomplete' task.pk %}"> <button class="btn btn-danger btn-sm">
+                                inComplete
+                            </button>
+                            </a>
+                    </div>
+
+
+                    </div>
+
+
+                    {% empty %}
+
+
+                    <div class="text-center text-muted py-3">
+                        No completed tasks.
+                    </div>
+
+
+                    {% endfor %}
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+</html>
